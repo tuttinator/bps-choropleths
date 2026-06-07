@@ -6,10 +6,10 @@ import sys
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from kelurahan.admin import JABODETABEK_SCOPE, polygons_for
-from kelurahan.coastline import load_layer, JAKARTA_BBOX
-from kelurahan.waterways import waterways_in_bbox
-from kelurahan.weather import stations_near
+from wilayah.admin import JABODETABEK_SCOPE, polygons_for
+from wilayah.coastline import load_layer, JAKARTA_BBOX
+from wilayah.waterways import waterways_in_bbox
+from wilayah.weather import stations_near
 
 CACHE = REPO / "data" / "raw"
 

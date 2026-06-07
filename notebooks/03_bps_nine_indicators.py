@@ -1,7 +1,7 @@
 """Nine BPS indicators × Jabodetabek admin-2 → one combined GeoJSON for a small-multiples grid.
 
 Earlier scaffold that emits ``data/processed/jabodetabek_bps_nine.json`` using the
-``INDICATORS`` catalog + ``JABODETABEK_KABUPATEN`` fixture in ``kelurahan.bps``.
+``INDICATORS`` catalog + ``JABODETABEK_KABUPATEN`` fixture in ``wilayah.bps``.
 
 Superseded by ``03_bps_multi_indicator.py`` (different schema, used by the blog
 post). Kept here for the worked-example path that uses the bundled Indicator
@@ -27,8 +27,8 @@ def _():
 
     from shapely.geometry import mapping
 
-    from kelurahan.admin import JABODETABEK_SCOPE, polygons_for
-    from kelurahan.bps import INDICATORS, attach_kabupaten_indicators
+    from wilayah.admin import JABODETABEK_SCOPE, polygons_for
+    from wilayah.bps import INDICATORS, attach_kabupaten_indicators
 
     return (
         INDICATORS,

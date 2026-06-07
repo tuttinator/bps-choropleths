@@ -20,7 +20,7 @@ jobs:
         run: uv python install 3.12
 
       - name: Install deps
-        run: uv sync --extra dev
+        run: uv sync
 
       - name: Lint (ruff)
         run: uv run ruff check src notebooks tests examples

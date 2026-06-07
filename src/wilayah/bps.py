@@ -21,6 +21,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 import geopandas as gpd
+import pandas as pd
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Indicator catalogue
@@ -423,6 +424,28 @@ def attach_population(
     g["area_km2"] = g.to_crs(epsg=3857).area / 1e6
     g["pop_per_km2"] = g["population"] / g["area_km2"]
     return g
+
+
+def kabupaten_summary(enriched: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Sanity table for an ``attach_population`` result.
+
+    One row per kabupaten/kota sorted by density (densest first), plus a TOTAL
+    row — handy for eyeballing that the join matched every polygon and the
+    metro total lands where expected (Jabodetabek SP2020 ≈ 31M).
+    """
+    cols = ["NAME_1", "NAME_2", "population", "area_km2", "pop_per_km2"]
+    out = pd.DataFrame(enriched[cols]).sort_values("pop_per_km2", ascending=False)
+    total = pd.DataFrame([{
+        "NAME_1": "",
+        "NAME_2": "TOTAL",
+        "population": out["population"].sum(),
+        "area_km2": out["area_km2"].sum(),
+        "pop_per_km2": out["population"].sum() / out["area_km2"].sum(),
+    }])
+    out = pd.concat([out, total], ignore_index=True)
+    out["area_km2"] = out["area_km2"].round(1)
+    out["pop_per_km2"] = out["pop_per_km2"].round(0).astype("Int64")
+    return out
 
 
 def attach_kabupaten_indicators(

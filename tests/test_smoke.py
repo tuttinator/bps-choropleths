@@ -9,13 +9,13 @@ from __future__ import annotations
 
 
 def test_package_imports():
-    import kelurahan
+    import wilayah
 
-    assert kelurahan.__version__
+    assert wilayah.__version__
 
 
 def test_admin_module_surface():
-    from kelurahan import admin
+    from wilayah import admin
 
     assert hasattr(admin, "polygons_for")
     assert hasattr(admin, "load_level")
@@ -30,7 +30,7 @@ def test_admin_module_surface():
 
 
 def test_bps_fixture_shape():
-    from kelurahan.bps import SP2020_JABODETABEK
+    from wilayah.bps import SP2020_JABODETABEK
 
     assert len(SP2020_JABODETABEK) == 13
     for (prov, kab), pop in SP2020_JABODETABEK.items():
@@ -43,7 +43,7 @@ def test_invalid_province_rejected(tmp_path):
     """``polygons_for`` should reject unknown province names with a helpful error."""
     import pytest
 
-    from kelurahan.admin import polygons_for
+    from wilayah.admin import polygons_for
 
     # We can't fetch without a cache, but the validation that exactly one of
     # ``provinces`` / ``scope`` is passed runs before the fetch.

@@ -7,7 +7,7 @@ as descriptive errors rather than silent empty results.
 Typical use:
 
     from pathlib import Path
-    from kelurahan.admin import polygons_for
+    from wilayah.admin import polygons_for
 
     # Every kelurahan in DKI Jakarta, by province:
     dki = polygons_for(level=4, provinces=["JakartaRaya"], cache_dir=Path("data/raw/gadm"))

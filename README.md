@@ -1,13 +1,16 @@
-# BPS Choropleths
+# wilayah
 
 Auth-free Indonesian sub-national geodata + demographics toolkit. Designed to
 make "choropleth this thing per kelurahan / kabupaten / province" a five-line
 pipeline. Built around GADM 4.1 admin polygons and BPS demographics, with
 supporting layers (coastline, waterways, weather stations) for context.
 
+This is a bunch of assorted scripts and notebooks which have outgrown the original intention
+and are designed to support a range of vis using BPS data.
+
 ```python
-from kelurahan.admin import JABODETABEK_SCOPE, polygons_for
-from kelurahan.bps import SP2020_JABODETABEK, attach_population
+from wilayah.admin import JABODETABEK_SCOPE, polygons_for
+from wilayah.bps import SP2020_JABODETABEK, attach_population
 
 kab = polygons_for(level=2, scope=JABODETABEK_SCOPE, cache_dir=...)
 enriched = attach_population(kab, SP2020_JABODETABEK)
@@ -18,19 +21,18 @@ enriched.to_file("jabodetabek_pop.geojson", driver="GeoJSON")
 
 | Module | What it does | Source |
 | --- | --- | --- |
-| `kelurahan.admin` | GADM 4.1 admin polygons, levels 1–4 (province → kabupaten → kecamatan → kelurahan), with named-region filters | [GADM](https://gadm.org/) |
-| `kelurahan.bps` | BPS demographic fixtures + join helpers (SP2020 totals, IPM, poverty, etc.) | [BPS](https://www.bps.go.id) |
-| `kelurahan.coastline` | Natural Earth 10m coastline, land, rivers — clipped to a bbox | [Natural Earth](https://www.naturalearthdata.com/) |
-| `kelurahan.waterways` | OSM Overpass client for rivers, canals, roads, buildings | OSM via [Overpass mirrors](https://wiki.openstreetmap.org/wiki/Overpass_API) |
-| `kelurahan.weather` | NOAA GSOD daily station observations (BMKG via WMO) | [NCEI GSOD](https://www.ncei.noaa.gov/products/land-based-station/global-summary-day) |
+| `wilayah.admin` | GADM 4.1 admin polygons, levels 1–4 (province → kabupaten → kecamatan → kelurahan), with named-region filters | [GADM](https://gadm.org/) |
+| `wilayah.bps` | BPS demographic fixtures + join helpers (SP2020 totals, IPM, poverty, etc.) | [BPS](https://www.bps.go.id) |
+| `wilayah.coastline` | Natural Earth 10m coastline, land, rivers — clipped to a bbox | [Natural Earth](https://www.naturalearthdata.com/) |
+| `wilayah.waterways` | OSM Overpass client for rivers, canals, roads, buildings | OSM via [Overpass mirrors](https://wiki.openstreetmap.org/wiki/Overpass_API) |
+| `wilayah.weather` | NOAA GSOD daily station observations (BMKG via WMO) | [NCEI GSOD](https://www.ncei.noaa.gov/products/land-based-station/global-summary-day) |
 
 Every fetcher caches under `data/raw/` so the second run is instant. Every
 output GeoJSON lands under `data/processed/` (both directories are gitignored
 — rerun the notebooks to regenerate).
 
-> The Python import name stays `kelurahan` because that's the actual subject
-> (Indonesian admin grain). The project name on PyPI / GitHub is
-> `bps-choropleths` because BPS choropleths are the headline output.
+> *Wilayah* is Indonesian for "region / administrative territory" — the unit
+> everything here joins onto, at whatever level (province → kelurahan).
 
 ## Install
 
@@ -66,7 +68,7 @@ Or open a notebook interactively with `uv run marimo edit notebooks/<file>.py`.
 ### Province-level choropleth (admin-1, all of Indonesia)
 
 ```python
-from kelurahan.admin import load_level
+from wilayah.admin import load_level
 
 prov = load_level(level=1, cache_dir=...)
 # ... join your indicator table on NAME_1 and write GeoJSON
@@ -77,8 +79,8 @@ Notebook `04_bps_provinces.py` does this end-to-end for nine BPS indicators.
 ### Population-density choropleth (admin-2)
 
 ```python
-from kelurahan.admin import JABODETABEK_SCOPE, polygons_for
-from kelurahan.bps import SP2020_JABODETABEK, attach_population
+from wilayah.admin import JABODETABEK_SCOPE, polygons_for
+from wilayah.bps import SP2020_JABODETABEK, attach_population
 
 kab = polygons_for(level=2, scope=JABODETABEK_SCOPE, cache_dir=...)
 enriched = attach_population(kab, SP2020_JABODETABEK)
@@ -92,14 +94,14 @@ enriched.to_file("jabodetabek_pop.geojson", driver="GeoJSON")
 bali = polygons_for(level=3, provinces=["Bali"], cache_dir=...)
 
 # Mebidangro (Greater Medan):
-from kelurahan.admin import MEBIDANGRO_SCOPE
+from wilayah.admin import MEBIDANGRO_SCOPE
 medan = polygons_for(level=4, scope=MEBIDANGRO_SCOPE, cache_dir=...)
 ```
 
 ### Stations near a coordinate
 
 ```python
-from kelurahan.weather import stations_near, fetch_station, daily_to_annual
+from wilayah.weather import stations_near, fetch_station, daily_to_annual
 
 nearby = stations_near(lat=-7.25, lon=112.75, radius_km=40, country="ID",
                        min_record_years=30, cache_dir=...)
@@ -120,7 +122,7 @@ GADM 4.1 uses run-together names: `JakartaRaya`, `JawaBarat`, `BangkaBelitung`.
 Province + kabupaten/kota combos are easy to discover with:
 
 ```python
-from kelurahan.admin import load_level
+from wilayah.admin import load_level
 gdf = load_level(level=2, cache_dir=...)
 print(gdf[gdf["NAME_1"] == "Bali"]["NAME_2"].unique())
 ```
@@ -136,13 +138,15 @@ in the **Statistics Table** browser; SP2020 census data lives at
 [sensus.bps.go.id](https://sensus.bps.go.id).
 
 ### Population + demographics
+
 * **Sensus Penduduk 2020 (SP2020)** — total population per kelurahan/desa. The
   bundled fixture covers Jabodetabek admin-2; extend by downloading per-kabupaten
-  XLS from sensus.bps.go.id. (`kelurahan.bps.SP2020_JABODETABEK`)
+  XLS from sensus.bps.go.id. (`wilayah.bps.SP2020_JABODETABEK`)
 * **Kepadatan Penduduk** — density per km². Derive from SP2020 + GADM area.
 * **Jumlah Rumah Tangga** — household counts.
 
 ### Economic + welfare
+
 * **Indeks Pembangunan Manusia (IPM)** — Human Development Index per kabupaten.
 * **Persentase Penduduk Miskin (P0)** — poverty headcount per kab/kota.
 * **Tingkat Pengangguran Terbuka (TPT)** — open unemployment rate.
@@ -150,6 +154,7 @@ in the **Statistics Table** browser; SP2020 census data lives at
 * **PDRB per Kapita** — GDP per capita per kabupaten.
 
 ### Infrastructure (PODES — village-level, every ~3 years)
+
 * **Akses Air Bersih** — % households with clean water access.
 * **Akses Sanitasi Layak** — % households with safe sanitation.
 * **Akses Listrik PLN** — electrification rate.
@@ -157,10 +162,12 @@ in the **Statistics Table** browser; SP2020 census data lives at
 * **Jenis Permukaan Jalan** — road surface quality.
 
 ### Climate + disaster
+
 * **Curah Hujan** — annual rainfall per stasiun (BMKG, mirrored by BPS).
 * **Kejadian Bencana Alam** — natural disaster events per kabupaten.
 
 ### Health (Kemenkes, not BPS, but complementary)
+
 * **SSGI Stunting** — child stunting prevalence per kab/kota.
 
 ## Other useful Indonesia data sources
@@ -178,8 +185,8 @@ in the **Statistics Table** browser; SP2020 census data lives at
 ## Layout
 
 ```
-bps-choropleths/
-├── src/kelurahan/        # importable helpers
+wilayah/
+├── src/wilayah/          # importable helpers
 │   ├── admin.py          # GADM polygons + filters
 │   ├── bps.py            # BPS demographic fixtures + join helpers
 │   ├── coastline.py      # Natural Earth coastline/land/rivers
@@ -209,13 +216,13 @@ open an issue first to coordinate.
 If this toolkit shows up in published work:
 
 ```
-Tutty, C. (2026). BPS Choropleths: an auth-free Indonesian sub-national
-geodata toolkit. https://github.com/calebtutty/bps-choropleths
+Tutty, C. (2026). wilayah: an auth-free Indonesian sub-national
+geodata toolkit. https://github.com/tuttinator/wilayah
 ```
 
 ## Disclaimer
 
-Indicator values bundled in `kelurahan.bps` and in the notebook fixtures are
+Indicator values bundled in `wilayah.bps` and in the notebook fixtures are
 hand-curated snapshots c. 2022–2023 from BPS publications. They're correct to
 first order and useful for development / demos, but **re-pull from
 [bps.go.id](https://www.bps.go.id) before quoting any specific number in

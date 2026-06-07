@@ -17,7 +17,7 @@ Thanks for considering a contribution.
 
 ```bash
 mise install     # python 3.12, uv
-uv sync --extra dev
+uv sync          # includes the dev group (ruff, pytest) by default
 ```
 
 ## Workflow
@@ -35,7 +35,7 @@ interactively with `uv run marimo edit notebooks/<file>.py`.
 
 - New fetcher module for an Indonesian open-data source (PetaBencana, KPU,
   WorldPop, etc.) that fits the auth-free / cache-under-`data/raw/` pattern.
-- BPS Web API client (`kelurahan.bps_webapi`) — currently the headline gap.
+- BPS Web API client (`wilayah.bps_webapi`) — currently the headline gap.
 - PODES village-level fetcher.
 - More provinces in the bundled SP2020 fixture, sourced from BPS publications
   with citations.

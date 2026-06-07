@@ -24,7 +24,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from kelurahan.admin import load_level  # noqa: E402
+from wilayah.admin import load_level  # noqa: E402
 
 CACHE = REPO / "data" / "raw" / "gadm"
 OUT = REPO / "data" / "processed" / "indonesia_provinces_bps.geojson"

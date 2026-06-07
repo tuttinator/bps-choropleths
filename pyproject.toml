@@ -1,13 +1,14 @@
 [project]
-name = "bps-choropleths"
+name = "wilayah"
 version = "0.1.0"
-description = "Indonesian sub-national choropleths from auth-free open data: GADM polygons, BPS indicators, OSM, Natural Earth, NOAA GSOD."
+description = "Indonesian sub-national geodata + demographics toolkit from auth-free open data: GADM polygons, BPS indicators, OSM, Natural Earth, NOAA GSOD."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 authors = [{ name = "Caleb Tutty" }]
 keywords = [
   "indonesia",
+  "wilayah",
   "geospatial",
   "choropleth",
   "bps",
@@ -38,16 +39,16 @@ dependencies = [
   "tqdm>=4.66",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
   "pytest>=8.3",
   "ruff>=0.7",
 ]
 
 [project.urls]
-Homepage = "https://github.com/calebtutty/bps-choropleths"
-Repository = "https://github.com/calebtutty/bps-choropleths"
-Issues = "https://github.com/calebtutty/bps-choropleths/issues"
+Homepage = "https://github.com/tuttinator/wilayah"
+Repository = "https://github.com/tuttinator/wilayah"
+Issues = "https://github.com/tuttinator/wilayah/issues"
 
 [tool.uv]
 package = false
@@ -62,7 +63,7 @@ ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 # Marimo notebooks and example scripts run as ``python <file>`` from the repo
-# root, so they prepend ``src`` to ``sys.path`` before importing ``kelurahan``.
+# root, so they prepend ``src`` to ``sys.path`` before importing ``wilayah``.
 # The resulting "module-level import not at top" + "import-block-unsorted" are
 # expected for this run-from-anywhere pattern.
 "notebooks/*.py" = ["E402", "I001"]

@@ -24,8 +24,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from kelurahan.admin import JABODETABEK_SCOPE, polygons_for  # noqa: E402
-from kelurahan.bps import attach_population  # noqa: E402
+from wilayah.admin import JABODETABEK_SCOPE, polygons_for  # noqa: E402
+from wilayah.bps import attach_population  # noqa: E402
 
 CACHE = REPO / "data" / "raw" / "gadm"
 OUT = REPO / "data" / "processed" / "jabodetabek_bps_indicators.geojson"

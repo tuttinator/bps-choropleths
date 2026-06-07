@@ -1,6 +1,6 @@
 """Population-density choropleth from BPS Sensus Penduduk 2020 — worked example.
 
-Joins the bundled SP2020 Jabodetabek kabupaten totals (see ``kelurahan.bps``) to
+Joins the bundled SP2020 Jabodetabek kabupaten totals (see ``wilayah.bps``) to
 GADM admin-2 polygons, computes density per km², and emits a choropleth-ready
 GeoJSON. Also writes a static PNG via matplotlib for a quick visual check.
 
@@ -27,8 +27,8 @@ def _():
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
 
-    from kelurahan.admin import JABODETABEK_SCOPE, polygons_for
-    from kelurahan.bps import SP2020_JABODETABEK, attach_population, kabupaten_summary
+    from wilayah.admin import JABODETABEK_SCOPE, polygons_for
+    from wilayah.bps import SP2020_JABODETABEK, attach_population, kabupaten_summary
 
     return (
         JABODETABEK_SCOPE,

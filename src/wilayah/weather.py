@@ -8,7 +8,7 @@ history file at ``isd-history.csv``.
 Quick lookup:
 
     from pathlib import Path
-    from kelurahan.weather import stations_near, fetch_station, daily_to_annual
+    from wilayah.weather import stations_near, fetch_station, daily_to_annual
 
     nearby = stations_near(lat=-6.21, lon=106.85, radius_km=50, country="ID",
                            cache_dir=Path("data/raw/noaa_gsod"))

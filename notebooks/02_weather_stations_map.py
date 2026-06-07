@@ -24,7 +24,7 @@ def _():
     import numpy as np
     import pandas as pd
 
-    from kelurahan.weather import daily_to_annual, fetch_station, stations_near
+    from wilayah.weather import daily_to_annual, fetch_station, stations_near
 
     return Path, REPO, daily_to_annual, fetch_station, json, np, pd, stations_near
 

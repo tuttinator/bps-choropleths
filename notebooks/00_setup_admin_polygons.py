@@ -8,7 +8,7 @@ Run: ``uv run python notebooks/00_setup_admin_polygons.py``
 
 import marimo
 
-__generated_with = "0.10.0"
+__generated_with = "0.23.6"
 app = marimo.App(width="medium")
 
 
@@ -20,9 +20,9 @@ def _():
     REPO = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(REPO / "src"))
 
-    from kelurahan.admin import JABODETABEK_SCOPE, polygons_for
+    from wilayah.admin import JABODETABEK_SCOPE, polygons_for
 
-    return JABODETABEK_SCOPE, Path, REPO, polygons_for
+    return JABODETABEK_SCOPE, REPO, polygons_for
 
 
 @app.cell
@@ -49,6 +49,11 @@ def _(GADM_CACHE, LEVEL, OUT_NAME, PROCESSED, SCOPE, polygons_for):
     out = PROCESSED / OUT_NAME
     gdf.to_file(out, driver="GeoJSON")
     print(f"Wrote {out} ({out.stat().st_size / 1024:.1f} kB)")
+    return
+
+
+@app.cell
+def _():
     return
 
 
