@@ -12,7 +12,7 @@ Run: ``uv run python notebooks/01_population_choropleth.py``
 
 import marimo
 
-__generated_with = "0.10.0"
+__generated_with = "0.23.6"
 app = marimo.App(width="medium")
 
 
@@ -33,7 +33,6 @@ def _():
     return (
         JABODETABEK_SCOPE,
         LinearSegmentedColormap,
-        Path,
         REPO,
         SP2020_JABODETABEK,
         attach_population,
@@ -96,6 +95,11 @@ def _(LinearSegmentedColormap, PROCESSED, enriched, plt):
     fig.savefig(png_out, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"Wrote {png_out} ({png_out.stat().st_size / 1024:.1f} kB)")
+    return
+
+
+@app.cell
+def _():
     return
 
 

@@ -52,6 +52,7 @@ interactively with `uv run marimo edit notebooks/<file>.py`.
 ## Reporting issues
 
 Include:
+
 - What you ran (notebook + Python version).
 - The error or unexpected output.
 - For data issues: which `NAME_1` / `NAME_2` / indicator, and the BPS source

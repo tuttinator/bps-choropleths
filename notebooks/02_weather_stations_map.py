@@ -8,7 +8,7 @@ Default: Greater Jakarta. Edit ``CENTROID`` / ``RADIUS_KM`` for elsewhere.
 
 import marimo
 
-__generated_with = "0.10.0"
+__generated_with = "0.23.6"
 app = marimo.App(width="medium")
 
 
@@ -26,7 +26,7 @@ def _():
 
     from wilayah.weather import daily_to_annual, fetch_station, stations_near
 
-    return Path, REPO, daily_to_annual, fetch_station, json, np, pd, stations_near
+    return REPO, daily_to_annual, fetch_station, json, np, stations_near
 
 
 @app.cell
@@ -35,15 +35,24 @@ def _(REPO):
     PROCESSED = REPO / "data" / "processed"
     PROCESSED.mkdir(parents=True, exist_ok=True)
 
-    # ↓↓↓ Customise for your region ↓↓↓
+    # Customise for your region
     CENTROID = {"lat": -6.21, "lon": 106.85}   # Jakarta
     RADIUS_KM = 60
     COUNTRY = "ID"
     MIN_YEARS = 30
     YEAR_START, YEAR_END = 1973, 2024
     OUT_NAME = "jakarta_stations.geojson"
-    # ↑↑↑ Customise for your region ↑↑↑
-    return CENTROID, COUNTRY, GSOD_CACHE, MIN_YEARS, OUT_NAME, PROCESSED, RADIUS_KM, YEAR_END, YEAR_START
+    return (
+        CENTROID,
+        COUNTRY,
+        GSOD_CACHE,
+        MIN_YEARS,
+        OUT_NAME,
+        PROCESSED,
+        RADIUS_KM,
+        YEAR_END,
+        YEAR_START,
+    )
 
 
 @app.cell
@@ -62,7 +71,15 @@ def _(CENTROID, COUNTRY, GSOD_CACHE, MIN_YEARS, RADIUS_KM, stations_near):
 
 
 @app.cell
-def _(GSOD_CACHE, YEAR_END, YEAR_START, daily_to_annual, fetch_station, nearby, np):
+def _(
+    GSOD_CACHE,
+    YEAR_END,
+    YEAR_START,
+    daily_to_annual,
+    fetch_station,
+    nearby,
+    np,
+):
     """For each station: fetch + aggregate + compute Tmin slope °C/decade."""
     rows = []
     for _, st in nearby.iterrows():
@@ -114,6 +131,11 @@ def _(OUT_NAME, PROCESSED, json, rows):
     out = PROCESSED / OUT_NAME
     out.write_text(json.dumps(fc, indent=2))
     print(f"Wrote {out} ({out.stat().st_size / 1024:.1f} kB)")
+    return
+
+
+@app.cell
+def _():
     return
 
 
