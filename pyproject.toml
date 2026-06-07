@@ -1,0 +1,73 @@
+[project]
+name = "bps-choropleths"
+version = "0.1.0"
+description = "Indonesian sub-national choropleths from auth-free open data: GADM polygons, BPS indicators, OSM, Natural Earth, NOAA GSOD."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Caleb Tutty" }]
+keywords = [
+  "indonesia",
+  "geospatial",
+  "choropleth",
+  "bps",
+  "gadm",
+  "kelurahan",
+  "kabupaten",
+  "demographics",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+  "marimo>=0.10",
+  "pandas>=2.2",
+  "numpy>=2.0",
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "requests>=2.32",
+  "matplotlib>=3.9",
+  "altair>=5.4",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/calebtutty/bps-choropleths"
+Repository = "https://github.com/calebtutty/bps-choropleths"
+Issues = "https://github.com/calebtutty/bps-choropleths/issues"
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Marimo notebooks and example scripts run as ``python <file>`` from the repo
+# root, so they prepend ``src`` to ``sys.path`` before importing ``kelurahan``.
+# The resulting "module-level import not at top" + "import-block-unsorted" are
+# expected for this run-from-anywhere pattern.
+"notebooks/*.py" = ["E402", "I001"]
+"examples/*.py" = ["E402", "I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

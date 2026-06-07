@@ -1,0 +1,35 @@
+# Python
+.venv/
+.python-version
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# Tooling
+.ipynb_checkpoints/
+.marimo.toml
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+.claude/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data — large caches + derived outputs are regenerable; don't bloat the repo
+data/raw/
+data/cache/
+data/processed/
+
+# Web boilerplate (if used)
+node_modules/
